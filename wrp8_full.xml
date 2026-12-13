@@ -1,0 +1,127 @@
+<!-- 自動生成：tools/build_full.py（全部品入り）。手で直さないで、build_full.py を直して作り直す -->
+<mujoco model="wrp8_full">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <visual><global offwidth="1280" offheight="720"/></visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".85 .85 .85" rgb2=".65 .65 .65" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="8 8" texuniform="true"/>
+    <material name="head" rgba=".8 .82 .85 1"/>
+    <material name="leg" rgba=".18 .43 .71 1"/>
+    <material name="shin" rgba=".23 .6 .36 1"/>
+    <material name="link" rgba=".89 .55 .18 1"/>
+    <material name="tire" rgba=".2 .4 .95 1"/>
+    
+    
+    
+    
+  </asset>
+  <default>
+    <default class="vis"><geom contype="0" conaffinity="0" group="1" mass="0"/></default>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid" friction="0.3 0.005 0.0001"/>
+    <camera name="track" mode="trackcom" pos="0.7 -0.9 0.3" xyaxes="0.789 0.614 0 -0.156 0.200 0.967"/>
+    <body name="torso" pos="0 0 0.279">
+      <freejoint name="root"/>
+      <inertial pos="0.01584 -0.00045 0.05782" mass="2.2335" fullinertia="1.6323e-02 1.5742e-02 1.9458e-02 1.1583e-05 2.7083e-03 -5.2998e-06"/>
+      
+      <geom class="vis" type="box" pos="0.0090 0.0000 0.0839" size="0.0845 0.0405 0.0135" rgba=".15 .15 .15 1"/><!-- battery -->
+      <geom class="vis" type="box" pos="-0.0336 0.0000 0.1237" size="0.0500 0.0395 0.0150" rgba=".1 .5 .2 1"/><!-- jetson -->
+      <geom class="vis" type="box" pos="0.1415 0.0000 0.0347" size="0.0125 0.0500 0.0150" rgba=".2 .2 .25 1"/><!-- hp60c -->
+      <geom class="vis" type="box" pos="0.0100 -0.0958 0.0000" size="0.0200 0.0203 0.0100" rgba=".05 .05 .05 1"/><!-- servo_r -->
+      <geom class="vis" type="box" pos="0.0100 0.0958 0.0000" size="0.0200 0.0203 0.0100" rgba=".05 .05 .05 1"/><!-- servo_l -->
+      <geom name="torso" type="box" pos="0.0327 0 0.0475" size="0.126 0.12 0.1065" rgba="0 0 0 0" group="3"/>
+      <site name="imu" pos="0.014 0 0" size="0.006" rgba="1 0 0 1"/>
+      <!-- HP60C（前向き、縦の画角 45.4°・横 58.3°（実機の camera_info：fx 574.3, fy 573.6、640×480））。HEAD 座標 (141.5, 34.7, 0) -->
+      <camera name="hp60c" pos="0.1415 0 0.0347" xyaxes="0 -1 0 0 0 1" fovy="45.4"/>
+      <site name="spring_head_l" pos="0.102  0.0325 -0.059" size="0.004"/>
+      <site name="spring_head_r" pos="0.102 -0.0325 -0.059" size="0.004"/>
+
+      <body name="thigh_l" pos="0 0.092 0">
+        <joint name="hip_l" type="hinge" axis="0 1 0" ref="0.872665" range="0.488692 1.256637" damping="0.1"/>
+        <inertial pos="-0.05714 -0.01199 -0.05466" mass="0.1880" fullinertia="5.3035e-04 6.1330e-04 6.3749e-04 2.5965e-05 -1.9266e-04 -7.6111e-05"/>
+        
+        <site name="spring_thigh_l" pos="-0.082926 -0.0595 -0.08786" size="0.004"/>
+        <body name="shin_l" pos="-0.14404 0 -0.12086">
+          <joint name="knee_l" type="hinge" axis="0 1 0" damping="0.01"/>
+          <inertial pos="0.03477 0.00231 -0.03226" mass="0.4654" fullinertia="2.0923e-03 4.2404e-03 2.8448e-03 1.0319e-04 2.0198e-03 -9.0383e-05"/>
+          
+          <geom class="vis" type="cylinder" fromto="0.14423 0.0347 -0.12369 0.14423 0.0 -0.12369" size="0.0124" rgba=".75 .77 .8 1"/>
+          <site name="q_shin_l" pos="-0.03795 0 0.03255" size="0.004"/>
+          <body name="rotor_l" pos="0.14423 0.051 -0.12369">
+            <joint name="motor_l" type="hinge" axis="0 1 0" armature="5e-4" frictionloss="0.01" damping="0.0005"/>
+            <inertial pos="0 0 0" mass="0.001" diaginertia="1e-7 1e-7 1e-7"/>
+            <body name="wheel_l">
+              <joint name="backlash_l" type="hinge" axis="0 1 0" range="-0.0105 0.0105" armature="2e-5" damping="0.001"/>
+              <inertial pos="0.00000 0.00000 0.00000" mass="0.0400" fullinertia="1.3816e-05 2.3125e-05 1.3816e-05 0.0000e+00 0.0000e+00 0.0000e+00"/>
+              <geom name="wheel_l" type="cylinder" fromto="0 -0.013 0 0 0.013 0" size="0.0325" material="tire" friction="1.0 0.005 0.0001" condim="3"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="link_l" pos="-0.06576 0.092 0.06576">
+        <joint name="link_l" type="hinge" axis="0 1 0" damping="0.01"/>
+        <inertial pos="-0.05810 -0.00047 -0.07702" mass="0.0519" fullinertia="1.0150e-04 1.5507e-04 6.0463e-05 -1.0669e-08 -7.1859e-05 -1.4143e-08"/>
+        
+      </body>
+
+      <body name="thigh_r" pos="0 -0.092 0">
+        <joint name="hip_r" type="hinge" axis="0 1 0" ref="0.872665" range="0.488692 1.256637" damping="0.1"/>
+        <inertial pos="-0.05714 0.01199 -0.05466" mass="0.1880" fullinertia="5.3035e-04 6.1330e-04 6.3749e-04 -2.5965e-05 -1.9266e-04 7.6111e-05"/>
+        
+        <site name="spring_thigh_r" pos="-0.082926 0.0595 -0.08786" size="0.004"/>
+        <body name="shin_r" pos="-0.14404 0 -0.12086">
+          <joint name="knee_r" type="hinge" axis="0 1 0" damping="0.01"/>
+          <inertial pos="0.03477 -0.00231 -0.03226" mass="0.4654" fullinertia="2.0923e-03 4.2404e-03 2.8448e-03 -1.0319e-04 2.0198e-03 9.0383e-05"/>
+          
+          <geom class="vis" type="cylinder" fromto="0.14423 -0.0347 -0.12369 0.14423 -0.0 -0.12369" size="0.0124" rgba=".75 .77 .8 1"/>
+          <site name="q_shin_r" pos="-0.03795 0 0.03255" size="0.004"/>
+          <body name="rotor_r" pos="0.14423 -0.051 -0.12369">
+            <joint name="motor_r" type="hinge" axis="0 1 0" armature="5e-4" frictionloss="0.01" damping="0.0005"/>
+            <inertial pos="0 0 0" mass="0.001" diaginertia="1e-7 1e-7 1e-7"/>
+            <body name="wheel_r">
+              <joint name="backlash_r" type="hinge" axis="0 1 0" range="-0.0105 0.0105" armature="2e-5" damping="0.001"/>
+              <inertial pos="0.00000 0.00000 0.00000" mass="0.0400" fullinertia="1.3816e-05 2.3125e-05 1.3816e-05 0.0000e+00 0.0000e+00 0.0000e+00"/>
+              <geom name="wheel_r" type="cylinder" fromto="0 -0.013 0 0 0.013 0" size="0.0325" material="tire" friction="1.0 0.005 0.0001" condim="3"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="link_r" pos="-0.06576 -0.092 0.06576">
+        <joint name="link_r" type="hinge" axis="0 1 0" damping="0.01"/>
+        <inertial pos="-0.05810 0.00047 -0.07702" mass="0.0519" fullinertia="1.0150e-04 1.5507e-04 6.0463e-05 1.0669e-08 -7.1859e-05 1.4143e-08"/>
+        
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="torso" body2="wheel_l"/>
+    <exclude body1="torso" body2="wheel_r"/>
+  </contact>
+  <equality>
+    <connect name="loop_l" body1="link_l" body2="shin_l" anchor="-0.11623 0 -0.15407" solref="0.005 1"/>
+    <connect name="loop_r" body1="link_r" body2="shin_r" anchor="-0.11623 0 -0.15407" solref="0.005 1"/>
+  </equality>
+  <tendon>
+    <spatial name="spring_l" stiffness="1190" springlength="0.1256" width="0.003" rgba=".9 .1 .1 1">
+      <site site="spring_head_l"/><site site="spring_thigh_l"/>
+    </spatial>
+    <spatial name="spring_r" stiffness="1190" springlength="0.1256" width="0.003" rgba=".9 .1 .1 1">
+      <site site="spring_head_r"/><site site="spring_thigh_r"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <!-- DS3240：カタログ 40kgf·cm(6.8V)≒3.9 N·m。6V だと少し弱いので、安全側に 3.5 N·m -->
+    <position name="hip_l" joint="hip_l" kp="40" ctrlrange="0.488692 1.256637" forcerange="-3.5 3.5"/>
+    <position name="hip_r" joint="hip_r" kp="40" ctrlrange="0.488692 1.256637" forcerange="-3.5 3.5"/>
+    <motor name="wheel_l" joint="motor_l" gear="0.41" ctrlrange="-1.5 1.5"/>
+    <motor name="wheel_r" joint="motor_r" gear="0.41" ctrlrange="-1.5 1.5"/>
+  </actuator>
+  <sensor>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="acc" site="imu"/>
+    <tendonpos name="spring_len_l" tendon="spring_l"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,6 @@
+mujoco>=3.2
+gymnasium>=0.29
+stable-baselines3>=2.3
+numpy
+tensorboard
+imageio[ffmpeg]
